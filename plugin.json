@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 2,
+  "name": "astra-top-p",
+  "publisher": "local",
+  "displayName": "Astra 快速检测",
+  "version": "0.1.0",
+  "description": "手动检测 OpenAI 账号的响应 top_p，支持批量检测、历史记录与 CSV。仅作参数观察，不能确认模型身份。",
+  "license": "Apache-2.0",
+  "author": "optimization-dingzhen",
+  "engines": {
+    "codex-proxy-rs": ">=3.68.0, <4.0.0"
+  },
+  "main": "bin/plugin.exe",
+  "runtime": "trustedProcess",
+  "contributes": {
+    "management": {
+      "version": 2
+    }
+  },
+  "configurationSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "normalTopP": {
+        "type": "string",
+        "default": "1.0",
+        "minLength": 1,
+        "maxLength": 16
+      },
+      "suspectTopP": {
+        "type": "string",
+        "default": "0.98",
+        "minLength": 1,
+        "maxLength": 16
+      }
+    }
+  },
+  "secretFields": [],
+  "resources": {
+    "web/index.html": "text/html",
+    "web/app.js": "text/javascript",
+    "web/app.css": "text/css"
+  },
+  "state": [
+    {
+      "namespace": "astra_top_p",
+      "schemaVersion": 1,
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "records"
+        ],
+        "properties": {
+          "records": {
+            "type": "array",
+            "maxItems": 300,
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      },
+      "maximumRecords": 1,
+      "maximumBytes": 262144,
+      "maximumValueBytes": 262144,
+      "migratesFrom": []
+    }
+  ]
+}
